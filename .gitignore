@@ -1,0 +1,7 @@
+db/
+incremental_db/
+output_files/
+.Xil/
+__pycache__/
+*.pyc
+.venv/

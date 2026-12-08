@@ -1,0 +1,114 @@
+{
+  "schema": "FT232H_DE10_LITE_PINS_V1",
+  "board": "DE10-Lite",
+  "device": "10M50DAF484C7G",
+  "status": "PROPOSED_ENGINEERING_PIN_PLAN_NOT_HARDWARE_QUALIFIED",
+  "verified": false,
+  "verified_by": "",
+  "evidence": [
+    "../docs/REFERENCES.md",
+    "../docs/references/DE10_Lite_User_Manual_official.pdf",
+    "../docs/references/primary_source_checks.json"
+  ],
+  "logic_voltage_v": 3.3,
+  "actual_ft232h_module_model": null,
+  "actual_module_pin_labels_verified": false,
+  "actual_module_vccio_verified": false,
+  "eeprom_245_mode_verified": false,
+  "ft_clk_clock_capable_pin_verified": true,
+  "ft_clk_clock_capable_evidence": "Intel 10M50DA pin information, 2017.02.21, F484 page 5 of 16: V10 is CLK6p. Terasic manual Table 3-7 and Figure 3-18: V10 is GPIO_0 at JP1 pin 1.",
+  "pins": {
+    "clk50": "P11",
+    "resetn": "B8",
+    "ft_data[0]": "W10",
+    "ft_data[1]": "V9",
+    "ft_data[2]": "W9",
+    "ft_data[3]": "V8",
+    "ft_data[4]": "W8",
+    "ft_data[5]": "V7",
+    "ft_data[6]": "W7",
+    "ft_data[7]": "W6",
+    "ft_clk": "V10",
+    "ft_rxf_n": "V5",
+    "ft_txe_n": "W5",
+    "ft_rd_n": "AA15",
+    "ft_wr_n": "AA14",
+    "ft_oe_n": "W13",
+    "ft_siwu_n": "W12"
+  },
+  "led_pins": {
+    "led[0]": "A8",
+    "led[1]": "A9",
+    "led[2]": "A10",
+    "led[3]": "B10",
+    "led[4]": "D13",
+    "led[5]": "C13"
+  },
+  "jp1_physical_pins": {
+    "ft_clk": 1,
+    "ft_data[0]": 2,
+    "ft_data[1]": 3,
+    "ft_data[2]": 4,
+    "ft_data[3]": 5,
+    "ft_data[4]": 6,
+    "ft_data[5]": 7,
+    "ft_data[6]": 8,
+    "ft_data[7]": 9,
+    "ft_rxf_n": 10,
+    "ft_txe_n": 13,
+    "ft_rd_n": 14,
+    "ft_wr_n": 15,
+    "ft_oe_n": 16,
+    "ft_siwu_n": 17
+  },
+  "common_ground_jp1_pins": [
+    12,
+    30
+  ],
+  "jp1_power_pins_not_connected_by_this_plan": {
+    "11": "5V",
+    "29": "3.3V"
+  },
+  "board_timing": {
+    "verified": false,
+    "evidence": "ENGINEERING ASSUMPTIONS ONLY; actual module PCB, cable, DE10-Lite trace lengths and signal integrity have not been measured.",
+    "clock_flight_ns": [
+      0.5,
+      1.5
+    ],
+    "ftdi_to_fpga_flight_ns": [
+      0.5,
+      1.5
+    ],
+    "fpga_to_ftdi_flight_ns": [
+      0.5,
+      1.5
+    ],
+    "external_input_min_ns": -1.0,
+    "external_input_max_ns": 10.0,
+    "external_output_min_ns": 1.0,
+    "external_output_max_ns": 10.5,
+    "ft232h_clkout_period_ns": 16.666667,
+    "ft232h_tco_min_ns": 0.0,
+    "ft232h_tco_max_ns": 9.0,
+    "ft232h_input_setup_ns": 7.5,
+    "ft232h_input_hold_ns": 0.0,
+    "clock_uncertainty_ns": 0.2,
+    "qualification": "Only engineering STA under explicit flight-time bounds. A pass does not validate the real module, wiring, cable skew, voltage or signal integrity."
+  },
+  "engineering_assumptions": [
+    "DE10-Lite is not connected; the proposed JP1 wiring has not been physically assembled or checked.",
+    "The exact FT232H module model, connector pin labels, VCCIO and external EEPROM configuration are not yet verified.",
+    "Core clock is the DE10-Lite P11 50 MHz oscillator; FT clock is FT232H CLKOUT at 60 MHz on V10/CLK6p.",
+    "Every clock/data/control flight-time range is an assumed 0.5 to 1.5 ns including both module and board PCB traces and the interconnect.",
+    "A 0.2 ns clock uncertainty is an engineering margin, not a measured jitter budget.",
+    "SIWU# must be connected under this wrapper: the board PHY drives a 16-cycle negative pulse (266.7 ns at 60 MHz), exceeding the datasheet 250 ns send-immediate requirement."
+  ],
+  "notes": [
+    "Module connector pin numbers are intentionally absent until its exact schematic is known. Use FT232H functional signal labels, not guessed header numbers.",
+    "The board's JP1 GPIO pins are 3.3-V LVTTL; FT232H VCCIO and every connected output must be compatible with 3.3-V logic.",
+    "FT232H external EEPROM must select asynchronous 245 FIFO before host software selects synchronous FIFO mode (SetBitMode mask 0xff, mode 0x40).",
+    "SIWU# is a driven output and must be wired to the FT232H SIWU# input. The board PHY flushes after the final write with a 16-cycle negative pulse; do not tie SIWU# high with this wrapper.",
+    "Do not connect FT232H CLKOUT to P11: P11 already has the board oscillator. Use only JP1 pin 1 / V10 / CLK6p for this proposed plan."
+  ]
+}

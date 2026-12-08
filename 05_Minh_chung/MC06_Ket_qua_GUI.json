@@ -1,0 +1,25 @@
+{
+  "status": "PASS_MANUAL_QUARTUS_AND_TWO_GUI_FORWARDS",
+  "text": "The movie is bad, but I really like it.",
+  "SOF_sha256": "a67527fd51403d074a1869c15f5df5fba9b27b6c2d063e09fe5967d536d865da",
+  "expected_checksum": "019200BE",
+  "full_C_words": 589824,
+  "full_C_mismatches": 0,
+  "fast_per_job_golden_checked": false,
+  "same_AV_C_logits": true,
+  "actual_modes_per_forward": {
+    "SpMM": 144
+  },
+  "kernel_ms_per_forward": 130.47856,
+  "compute_ms_per_forward": 220.29334,
+  "full_seconds": 0.5079516999976477,
+  "fast_seconds": 0.5013280000057421,
+  "prediction": "POSITIVE",
+  "probability": 0.9986032843589783,
+  "both_runs_persisted_in_sqlite": true,
+  "evidence_sha256": {
+    "D:\\DATN_ver3\\output\\gui_8mac_reports\\ft232h_8mac_20261115_000655_114016\\suite_report.json": "8e84bad5c82c414b30c66ffec88b6e1bcc88e41e413c34527f7679d15980fcea",
+    "D:\\DATN_ver3\\output\\gui_8mac_reports\\ft232h_8mac_20261115_000729_524121\\suite_report.json": "bff6ec9e375ce6aea1f0c193c37ceca09333f07c56005b74379538f1c58e903a",
+    "D:\\DATN_ver3\\output\\gui_8mac_reports\\ft232h_8mac_startup_20261114_235023_576843\\PROGRAMMING_PROOF.json": "e2a7aeba45bca4147391c29d94f2ec46da9e90143636121f85defb064d135e88"
+  }
+}

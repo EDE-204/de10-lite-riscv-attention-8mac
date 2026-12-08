@@ -1,0 +1,101 @@
+# CANDIDATE ONLY. This project has not passed hardware qualification.
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY de10_lite_ft232h_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name SEED 3
+set_global_assignment -name SDC_FILE de10_lite_ft232h.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name SYSTEMVERILOG_FILE picorv32.sv
+set_global_assignment -name SYSTEMVERILOG_FILE data_bram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE firmware_bram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE spgemm_pcpi_adapter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE token_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE sparse_reader.sv
+set_global_assignment -name SYSTEMVERILOG_FILE dense_reader.sv
+set_global_assignment -name SYSTEMVERILOG_FILE gather_reader.sv
+set_global_assignment -name SYSTEMVERILOG_FILE mac_lane.sv
+set_global_assignment -name SYSTEMVERILOG_FILE dense_writer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE spgemm_accel_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE integrated_raw_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE costaware_mode_selector_scan.sv
+set_global_assignment -name SYSTEMVERILOG_FILE three_mode_load_stats.sv
+set_global_assignment -name SYSTEMVERILOG_FILE av_deploy_soc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE av_deploy_prepare.sv
+set_global_assignment -name SYSTEMVERILOG_FILE reset_sync.sv
+set_global_assignment -name SYSTEMVERILOG_FILE async_byte_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ft245_sync_phy.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ft232h_link.sv
+set_global_assignment -name SYSTEMVERILOG_FILE fifo_auto_bridge.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ft232h_auto_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE de10_ft_clock_pll.sv
+set_global_assignment -name SYSTEMVERILOG_FILE de10_lite_ft232h_top.sv
+set_location_assignment PIN_P11 -to clk50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk50
+set_location_assignment PIN_B8 -to resetn
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to resetn
+set_location_assignment PIN_W10 -to ft_data[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[0]
+set_location_assignment PIN_V9 -to ft_data[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[1]
+set_location_assignment PIN_W9 -to ft_data[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[2]
+set_location_assignment PIN_V8 -to ft_data[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[3]
+set_location_assignment PIN_W8 -to ft_data[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[4]
+set_location_assignment PIN_V7 -to ft_data[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[5]
+set_location_assignment PIN_W7 -to ft_data[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[6]
+set_location_assignment PIN_W6 -to ft_data[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_data[7]
+set_location_assignment PIN_V10 -to ft_clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_clk
+set_location_assignment PIN_V5 -to ft_rxf_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_rxf_n
+set_location_assignment PIN_W5 -to ft_txe_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_txe_n
+set_location_assignment PIN_AA15 -to ft_rd_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_rd_n
+set_location_assignment PIN_AA14 -to ft_wr_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_wr_n
+set_location_assignment PIN_W13 -to ft_oe_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_oe_n
+set_location_assignment PIN_W12 -to ft_siwu_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ft_siwu_n
+# Every diagnostic is a real board LED; no virtual external port.
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to resetn
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_location_assignment PIN_A8 -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_location_assignment PIN_A9 -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_location_assignment PIN_A10 -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_location_assignment PIN_B10 -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_location_assignment PIN_D13 -to led[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[4]
+set_location_assignment PIN_C13 -to led[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[5]
+# Preserve the four CDC Gray source buses; prevent binary-MSB alias merging.
+set_instance_assignment -name DONT_MERGE_REGISTER ON -to *rx_fifo*wgray*
+set_instance_assignment -name PRESERVE_REGISTER ON -to *rx_fifo*wgray*
+set_instance_assignment -name DONT_MERGE_REGISTER ON -to *rx_fifo*rgray*
+set_instance_assignment -name PRESERVE_REGISTER ON -to *rx_fifo*rgray*
+set_instance_assignment -name DONT_MERGE_REGISTER ON -to *tx_fifo*wgray*
+set_instance_assignment -name PRESERVE_REGISTER ON -to *tx_fifo*wgray*
+set_instance_assignment -name DONT_MERGE_REGISTER ON -to *tx_fifo*rgray*
+set_instance_assignment -name PRESERVE_REGISTER ON -to *tx_fifo*rgray*
+
+set_global_assignment -name SYSTEMVERILOG_FILE frame_window.sv
+
+set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_EFFORT EXTRA
+
+set_global_assignment -name SYSTEMVERILOG_FILE banked_job_ram.sv

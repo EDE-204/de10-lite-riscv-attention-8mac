@@ -1,0 +1,301 @@
+EVENT_LATCH	de10_ft_clock_pll:ft_clock_pll|altpll:pll|altpll_qr22:auto_generated|pll_lock_sync	1
+CLOCK	CORE_CLK50	20.000	
+CLOCK	FT_CLK60	16.667	
+CLOCK	ft_clock_pll|pll|auto_generated|pll1|clk[0]	16.667	FT_CLK60
+VENDOR	*phasedone_state*	0
+VENDOR	*internal_phasestep*	0
+CORNER	0	Slow 1200mV 85C Model
+ANALYSIS	0	setup	FT_CLK60	0.380	0.000
+ANALYSIS	0	setup	CORE_CLK50	0.913	0.000
+ANALYSIS	0	setup	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.919	0.000
+ANALYSIS	0	hold	CORE_CLK50	0.266	0.000
+ANALYSIS	0	hold	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.340	0.000
+ANALYSIS	0	hold	FT_CLK60	2.900	0.000
+ANALYSIS	0	recovery	ft_clock_pll|pll|auto_generated|pll1|clk[0]	13.335	0.000
+ANALYSIS	0	recovery	CORE_CLK50	13.786	0.000
+ANALYSIS	0	removal	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.967	0.000
+ANALYSIS	0	removal	CORE_CLK50	3.130	0.000
+ANALYSIS	0	mpw	ft_clock_pll|pll|auto_generated|pll1|clk[0]	8.015	0.000
+ANALYSIS	0	mpw	FT_CLK60	8.136	0.000
+ANALYSIS	0	mpw	CORE_CLK50	9.396	0.000
+AUX	0	max_skew	80	11.799
+SYNC	0	rx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	18.509
+SYNC	0	rx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.425
+SYNC	0	rx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	15.095
+SYNC	0	rx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.429
+SYNC	0	tx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	15.310
+SYNC	0	tx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.425
+SYNC	0	tx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	18.555
+SYNC	0	tx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.426
+SYNC	0	drain_second_stage_setup	1	1	1	18.539
+SYNC	0	drain_second_stage_hold	1	1	1	1.035
+SYNC	0	core_reset_second_stage_setup	1	1	1	18.538
+SYNC	0	core_reset_second_stage_hold	1	1	1	1.036
+SYNC	0	ft_reset_second_stage_setup	1	1	1	14.867
+SYNC	0	ft_reset_second_stage_hold	1	1	1	1.194
+DATA	0	rx_fifo	0	13.114	2.827	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	1	13.466	2.468	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	2	13.001	2.936	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	3	13.389	2.552	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	4	13.156	2.785	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	5	13.128	2.813	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	6	13.285	2.656	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	0	rx_fifo	7	13.128	2.810	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+SYNC	0	rx_fifo_memory_read_selector_setup	1	8	8	18.657
+SYNC	0	rx_fifo_memory_read_selector_hold	1	8	8	0.465
+DATA	0	tx_fifo	0	6.909	1.869	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	1	6.919	1.859	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	2	6.901	1.877	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	3	7.280	1.503	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	4	6.910	1.868	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	5	6.959	1.819	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	6	6.809	1.969	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	7	6.979	1.799	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	0	tx_fifo	8	7.322	1.461	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+SYNC	0	tx_fifo_memory_read_selector_setup	1	9	9	14.859
+SYNC	0	tx_fifo_memory_read_selector_hold	1	9	9	0.695
+DOMAIN	0	CORE_CLK50	setup	0.913
+DOMAIN	0	CORE_CLK50	hold	0.266
+DOMAIN	0	FT_INTERNAL	setup	9.814
+DOMAIN	0	FT_INTERNAL	hold	0.340
+IO	0	input	ft_rxf_n	setup	1.244
+IO	0	input	ft_rxf_n	hold	2.390
+IO	0	input	ft_txe_n	setup	1.234
+IO	0	input	ft_txe_n	hold	2.387
+IO	0	input	ft_data[0]	setup	0.952
+IO	0	input	ft_data[0]	hold	2.255
+IO	0	output	ft_data[0]	setup	0.774
+IO	0	output	ft_data[0]	hold	3.382
+IO	0	input	ft_data[1]	setup	1.209
+IO	0	input	ft_data[1]	hold	1.987
+IO	0	output	ft_data[1]	setup	0.859
+IO	0	output	ft_data[1]	hold	2.900
+IO	0	input	ft_data[2]	setup	0.957
+IO	0	input	ft_data[2]	hold	2.283
+IO	0	output	ft_data[2]	setup	0.788
+IO	0	output	ft_data[2]	hold	3.405
+IO	0	input	ft_data[3]	setup	1.014
+IO	0	input	ft_data[3]	hold	2.210
+IO	0	output	ft_data[3]	setup	0.518
+IO	0	output	ft_data[3]	hold	3.585
+IO	0	input	ft_data[4]	setup	0.919
+IO	0	input	ft_data[4]	hold	2.292
+IO	0	output	ft_data[4]	setup	0.764
+IO	0	output	ft_data[4]	hold	3.307
+IO	0	input	ft_data[5]	setup	1.017
+IO	0	input	ft_data[5]	hold	2.207
+IO	0	output	ft_data[5]	setup	0.518
+IO	0	output	ft_data[5]	hold	3.622
+IO	0	input	ft_data[6]	setup	0.942
+IO	0	input	ft_data[6]	hold	2.266
+IO	0	output	ft_data[6]	setup	0.764
+IO	0	output	ft_data[6]	hold	3.401
+IO	0	input	ft_data[7]	setup	0.925
+IO	0	input	ft_data[7]	hold	2.191
+IO	0	output	ft_data[7]	setup	0.380
+IO	0	output	ft_data[7]	hold	3.559
+IO	0	output	ft_rd_n	setup	0.825
+IO	0	output	ft_rd_n	hold	4.103
+IO	0	output	ft_wr_n	setup	1.242
+IO	0	output	ft_wr_n	hold	3.972
+IO	0	output	ft_oe_n	setup	0.968
+IO	0	output	ft_oe_n	hold	3.952
+IO	0	output	ft_siwu_n	setup	0.919
+IO	0	output	ft_siwu_n	hold	4.142
+CORNER	1	Slow 1200mV 0C Model
+ANALYSIS	1	setup	FT_CLK60	0.759	0.000
+ANALYSIS	1	setup	ft_clock_pll|pll|auto_generated|pll1|clk[0]	1.550	0.000
+ANALYSIS	1	setup	CORE_CLK50	2.342	0.000
+ANALYSIS	1	hold	CORE_CLK50	0.262	0.000
+ANALYSIS	1	hold	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.305	0.000
+ANALYSIS	1	hold	FT_CLK60	2.856	0.000
+ANALYSIS	1	recovery	ft_clock_pll|pll|auto_generated|pll1|clk[0]	13.555	0.000
+ANALYSIS	1	recovery	CORE_CLK50	14.188	0.000
+ANALYSIS	1	removal	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.861	0.000
+ANALYSIS	1	removal	CORE_CLK50	2.887	0.000
+ANALYSIS	1	mpw	ft_clock_pll|pll|auto_generated|pll1|clk[0]	8.027	0.000
+ANALYSIS	1	mpw	FT_CLK60	8.070	0.000
+ANALYSIS	1	mpw	CORE_CLK50	9.412	0.000
+AUX	1	max_skew	80	11.865
+SYNC	1	rx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	18.633
+SYNC	1	rx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.391
+SYNC	1	rx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	15.192
+SYNC	1	rx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.394
+SYNC	1	tx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	15.417
+SYNC	1	tx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.390
+SYNC	1	tx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	18.668
+SYNC	1	tx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.391
+SYNC	1	drain_second_stage_setup	1	1	1	18.657
+SYNC	1	drain_second_stage_hold	1	1	1	0.945
+SYNC	1	core_reset_second_stage_setup	1	1	1	18.653
+SYNC	1	core_reset_second_stage_hold	1	1	1	0.950
+SYNC	1	ft_reset_second_stage_setup	1	1	1	15.005
+SYNC	1	ft_reset_second_stage_hold	1	1	1	1.102
+DATA	1	rx_fifo	0	12.894	2.565	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	1	13.155	2.299	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	2	12.793	2.661	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	3	13.092	2.368	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	4	12.866	2.593	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	5	12.846	2.614	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	6	13.013	2.446	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	1	rx_fifo	7	12.829	2.627	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+SYNC	1	rx_fifo_memory_read_selector_setup	1	8	8	18.765
+SYNC	1	rx_fifo_memory_read_selector_hold	1	8	8	0.427
+DATA	1	tx_fifo	0	7.651	1.750	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	1	7.659	1.742	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	2	7.636	1.765	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	3	7.996	1.411	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	4	7.652	1.749	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	5	7.692	1.709	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	6	7.563	1.838	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	7	7.708	1.693	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	1	tx_fifo	8	8.037	1.370	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+SYNC	1	tx_fifo_memory_read_selector_setup	1	9	9	14.981
+SYNC	1	tx_fifo_memory_read_selector_hold	1	9	9	0.646
+DOMAIN	1	CORE_CLK50	setup	2.342
+DOMAIN	1	CORE_CLK50	hold	0.262
+DOMAIN	1	FT_INTERNAL	setup	10.346
+DOMAIN	1	FT_INTERNAL	hold	0.305
+IO	1	input	ft_rxf_n	setup	1.854
+IO	1	input	ft_rxf_n	hold	1.909
+IO	1	input	ft_txe_n	setup	1.840
+IO	1	input	ft_txe_n	hold	1.906
+IO	1	input	ft_data[0]	setup	1.591
+IO	1	input	ft_data[0]	hold	1.868
+IO	1	output	ft_data[0]	setup	1.098
+IO	1	output	ft_data[0]	hold	3.282
+IO	1	input	ft_data[1]	setup	1.816
+IO	1	input	ft_data[1]	hold	1.586
+IO	1	output	ft_data[1]	setup	1.178
+IO	1	output	ft_data[1]	hold	2.856
+IO	1	input	ft_data[2]	setup	1.590
+IO	1	input	ft_data[2]	hold	1.892
+IO	1	output	ft_data[2]	setup	1.114
+IO	1	output	ft_data[2]	hold	3.303
+IO	1	input	ft_data[3]	setup	1.639
+IO	1	input	ft_data[3]	hold	1.839
+IO	1	output	ft_data[3]	setup	0.838
+IO	1	output	ft_data[3]	hold	3.458
+IO	1	input	ft_data[4]	setup	1.557
+IO	1	input	ft_data[4]	hold	1.900
+IO	1	output	ft_data[4]	setup	1.088
+IO	1	output	ft_data[4]	hold	3.214
+IO	1	input	ft_data[5]	setup	1.644
+IO	1	input	ft_data[5]	hold	1.840
+IO	1	output	ft_data[5]	setup	0.838
+IO	1	output	ft_data[5]	hold	3.499
+IO	1	input	ft_data[6]	setup	1.580
+IO	1	input	ft_data[6]	hold	1.880
+IO	1	output	ft_data[6]	setup	1.088
+IO	1	output	ft_data[6]	hold	3.299
+IO	1	input	ft_data[7]	setup	1.550
+IO	1	input	ft_data[7]	hold	1.818
+IO	1	output	ft_data[7]	setup	0.759
+IO	1	output	ft_data[7]	hold	3.448
+IO	1	output	ft_rd_n	setup	1.104
+IO	1	output	ft_rd_n	hold	3.964
+IO	1	output	ft_wr_n	setup	1.507
+IO	1	output	ft_wr_n	hold	3.835
+IO	1	output	ft_oe_n	setup	1.274
+IO	1	output	ft_oe_n	hold	3.808
+IO	1	output	ft_siwu_n	setup	1.234
+IO	1	output	ft_siwu_n	hold	3.997
+CORNER	2	Fast 1200mV 0C Model
+ANALYSIS	2	setup	FT_CLK60	2.863	0.000
+ANALYSIS	2	setup	ft_clock_pll|pll|auto_generated|pll1|clk[0]	3.140	0.000
+ANALYSIS	2	setup	CORE_CLK50	11.481	0.000
+ANALYSIS	2	hold	CORE_CLK50	0.105	0.000
+ANALYSIS	2	hold	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.147	0.000
+ANALYSIS	2	hold	FT_CLK60	1.384	0.000
+ANALYSIS	2	recovery	ft_clock_pll|pll|auto_generated|pll1|clk[0]	14.961	0.000
+ANALYSIS	2	recovery	CORE_CLK50	16.937	0.000
+ANALYSIS	2	removal	ft_clock_pll|pll|auto_generated|pll1|clk[0]	0.416	0.000
+ANALYSIS	2	removal	CORE_CLK50	1.386	0.000
+ANALYSIS	2	mpw	FT_CLK60	7.858	0.000
+ANALYSIS	2	mpw	ft_clock_pll|pll|auto_generated|pll1|clk[0]	8.053	0.000
+ANALYSIS	2	mpw	CORE_CLK50	9.263	0.000
+AUX	2	max_skew	80	12.282
+SYNC	2	rx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	19.317
+SYNC	2	rx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.159
+SYNC	2	rx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	15.851
+SYNC	2	rx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.160
+SYNC	2	tx_fifo_wgray_rmeta_to_wgray_rsync_setup	10	10	10	15.958
+SYNC	2	tx_fifo_wgray_rmeta_to_wgray_rsync_hold	10	10	10	0.158
+SYNC	2	tx_fifo_rgray_wmeta_to_rgray_wsync_setup	10	10	10	19.357
+SYNC	2	tx_fifo_rgray_wmeta_to_rgray_wsync_hold	10	10	10	0.159
+SYNC	2	drain_second_stage_setup	1	1	1	19.374
+SYNC	2	drain_second_stage_hold	1	1	1	0.422
+SYNC	2	core_reset_second_stage_setup	1	1	1	19.372
+SYNC	2	core_reset_second_stage_hold	1	1	1	0.425
+SYNC	2	ft_reset_second_stage_setup	1	1	1	15.770
+SYNC	2	ft_reset_second_stage_hold	1	1	1	0.480
+DATA	2	rx_fifo	0	12.969	1.337	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	1	13.185	1.116	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	2	12.928	1.374	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	3	13.142	1.164	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	4	13.057	1.249	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	5	13.007	1.299	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	6	13.086	1.220	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+DATA	2	rx_fifo	7	13.015	1.289	ft_clock_pll|pll|auto_generated|pll1|clk[0]	CORE_CLK50
+SYNC	2	rx_fifo_memory_read_selector_setup	1	8	8	19.382
+SYNC	2	rx_fifo_memory_read_selector_hold	1	8	8	0.185
+DATA	2	tx_fifo	0	10.062	0.869	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	1	10.063	0.868	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	2	10.055	0.876	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	3	10.247	0.689	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	4	10.057	0.874	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	5	10.080	0.851	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	6	10.026	0.905	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	7	10.088	0.843	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+DATA	2	tx_fifo	8	10.269	0.667	CORE_CLK50	ft_clock_pll|pll|auto_generated|pll1|clk[0]
+SYNC	2	tx_fifo_memory_read_selector_setup	1	9	9	15.734
+SYNC	2	tx_fifo_memory_read_selector_hold	1	9	9	0.280
+DOMAIN	2	CORE_CLK50	setup	11.481
+DOMAIN	2	CORE_CLK50	hold	0.105
+DOMAIN	2	FT_INTERNAL	setup	13.687
+DOMAIN	2	FT_INTERNAL	hold	0.147
+IO	2	input	ft_rxf_n	setup	3.343
+IO	2	input	ft_rxf_n	hold	0.641
+IO	2	input	ft_txe_n	setup	3.337
+IO	2	input	ft_txe_n	hold	0.660
+IO	2	input	ft_data[0]	setup	3.181
+IO	2	input	ft_data[0]	hold	0.585
+IO	2	output	ft_data[0]	setup	3.078
+IO	2	output	ft_data[0]	hold	1.599
+IO	2	input	ft_data[1]	setup	3.306
+IO	2	input	ft_data[1]	hold	0.489
+IO	2	output	ft_data[1]	setup	3.120
+IO	2	output	ft_data[1]	hold	1.384
+IO	2	input	ft_data[2]	setup	3.173
+IO	2	input	ft_data[2]	hold	0.576
+IO	2	output	ft_data[2]	setup	3.077
+IO	2	output	ft_data[2]	hold	1.618
+IO	2	input	ft_data[3]	setup	3.198
+IO	2	input	ft_data[3]	hold	0.556
+IO	2	output	ft_data[3]	setup	2.939
+IO	2	output	ft_data[3]	hold	1.701
+IO	2	input	ft_data[4]	setup	3.157
+IO	2	input	ft_data[4]	hold	0.605
+IO	2	output	ft_data[4]	setup	3.068
+IO	2	output	ft_data[4]	hold	1.579
+IO	2	input	ft_data[5]	setup	3.200
+IO	2	input	ft_data[5]	hold	0.555
+IO	2	output	ft_data[5]	setup	2.939
+IO	2	output	ft_data[5]	hold	1.716
+IO	2	input	ft_data[6]	setup	3.170
+IO	2	input	ft_data[6]	hold	0.597
+IO	2	output	ft_data[6]	setup	3.068
+IO	2	output	ft_data[6]	hold	1.616
+IO	2	input	ft_data[7]	setup	3.140
+IO	2	input	ft_data[7]	hold	0.577
+IO	2	output	ft_data[7]	setup	2.863
+IO	2	output	ft_data[7]	hold	1.691
+IO	2	output	ft_rd_n	setup	3.911
+IO	2	output	ft_rd_n	hold	1.969
+IO	2	output	ft_wr_n	setup	4.164
+IO	2	output	ft_wr_n	hold	1.901
+IO	2	output	ft_oe_n	setup	4.049
+IO	2	output	ft_oe_n	hold	1.868
+IO	2	output	ft_siwu_n	setup	4.014
+IO	2	output	ft_siwu_n	hold	1.969
+COMPLETE	3

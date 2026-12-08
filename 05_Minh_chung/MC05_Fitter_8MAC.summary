@@ -1,0 +1,18 @@
+Fitter Status : Successful - Sat Nov 14 09:47:33 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : de10_lite_ft232h
+Top-level Entity Name : de10_lite_ft232h_top
+Family : MAX 10
+Device : 10M50DAF484C7G
+Timing Models : Final
+Total logic elements : 34,826 / 49,760 ( 70 % )
+    Total combinational functions : 29,334 / 49,760 ( 59 % )
+    Dedicated logic registers : 16,672 / 49,760 ( 34 % )
+Total registers : 16682
+Total pins : 23 / 360 ( 6 % )
+Total virtual pins : 0
+Total memory bits : 801,440 / 1,677,312 ( 48 % )
+Embedded Multiplier 9-bit elements : 20 / 288 ( 7 % )
+Total PLLs : 1 / 4 ( 25 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 2 ( 0 % )

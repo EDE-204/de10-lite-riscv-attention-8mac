@@ -1,0 +1,60 @@
+{
+  "status": "PASS_CANDIDATE_PHYSICAL_REPLAY",
+  "image": "eight",
+  "lanes": 8,
+  "physical_FPGA_executed": true,
+  "SOF_sha256": "a67527fd51403d074a1869c15f5df5fba9b27b6c2d063e09fe5967d536d865da",
+  "kernel_sha256": "624fa4965436c2197ee72d679de6fb5b826ade7012778fd74584d573847e5044",
+  "native_checksum": "0x019200BE",
+  "jobs": 576,
+  "C_words": 2359296,
+  "C_mismatches": 0,
+  "all_response_CRC_valid": true,
+  "JobID_status_length_checked": true,
+  "transfer_window": 2,
+  "no_retry": true,
+  "purge_during_jobs": false,
+  "FPGA_cycles": {
+    "kernel_cycles": 33241533,
+    "compute_cycles": 52006145,
+    "prep_cycles": 18240636,
+    "cpu_control_cycles": 523976
+  },
+  "FPGA_ms": {
+    "kernel_cycles": 664.83066,
+    "compute_cycles": 1040.1229,
+    "prep_cycles": 364.81272,
+    "cpu_control_cycles": 10.47952
+  },
+  "replay_wall_seconds": 1.753347099999928,
+  "wall_scope": "SavedAV replay including fullgolden and evidencefileIO; not text-to-result wholeBERT time",
+  "transport_scope": "send and receive wait API wall times include FPGA wait; not pureUSBwire timing",
+  "rows_sha256": "eeec350afe75b5081aa433780677e438a667e26b16cd206923b5a9139c9a7f9c",
+  "requests_sha256": "e05fd14e5b917fe9432b54ab49f8bba45f62b5e8891d599a47879a704e885280",
+  "responses_sha256": "f75531f9e4f600f96d5134a89ac70652543b66850b608c777a9e3948b00d9847",
+  "campaign": "four-policy",
+  "candidate_tree": {
+    "feature": "NA",
+    "threshold": 1455,
+    "left": {
+      "feature": "NV",
+      "threshold": 205,
+      "left": {
+        "mode": 2
+      },
+      "right": {
+        "mode": 1
+      }
+    },
+    "right": {
+      "mode": 0
+    }
+  },
+  "candidate_frozen_sha256": "9433a2411fa87b9bf2e26ad172aa66275551a9b927cf295fcfd72973cfd3a033",
+  "candidate_validation_sha256": "09b15e20fcc4b150f63a2611311006a6a4a9174a6ea80d7bed4f7ed5dd57b8c9",
+  "plan_sha256": "cd7c8dbcc27f5a8f02e61b90ffa0a77eaa649e9c2719d63eef67d5261fa7f071",
+  "selector_sha256": "73aef3c00b51fe553be37da3347835bc9a551f03b2514995b58af246a73542f5",
+  "production_one_restored": true,
+  "GUI_or_selected_image_changed": false,
+  "replacement_authorized_by_this_script": false
+}
