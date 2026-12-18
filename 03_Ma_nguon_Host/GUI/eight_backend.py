@@ -154,6 +154,32 @@ def validate_programming(log_path, cdf_path, binding, *, confirmed, initialized_
         FPGA_configuration_read_back=False, **operation, **chain)
 
 
+def golden_c(a, v):
+    """Compute one 64x64 INT8 product with INT32 accumulation on the Host."""
+    return a.astype(np.int32) @ v.astype(np.int32)
+
+
+def cpu_sentence_reference(model, tokenizer, text, *, prune_percent):
+    """Replay BERT using Host Golden C before a timed physical forward."""
+    inputs = []
+    matrices = []
+
+    def exchange(job):
+        a, v = job['a'], job['b']
+        matrix = golden_c(a, v)
+        inputs.append(a.tobytes() + v.tobytes())
+        matrices.append(matrix)
+        return matrix
+
+    tokens = s.encode(tokenizer, [text])
+    with s.torch.inference_mode(), s.ph.TrueAVOffloadQuantizer(
+            model, exchange, prune_percent=prune_percent) as quantizer:
+        logits = model(**tokens, output_attentions=True).logits.numpy().reshape(-1)
+    require(len(inputs) == quantizer.stats['op_count'] == 144,
+            'Tham chiếu toàn câu thiếu AV')
+    return dict(AV=b''.join(inputs), C=np.stack(matrices), logits=logits)
+
+
 class DemoSession(s.Session):
     """Use eight-lane metadata semantics; never use one-MAC reader formulas."""
     def __init__(self, *args, binding, onprogress=None, **kwargs):
@@ -178,7 +204,7 @@ class DemoSession(s.Session):
             job = item['job']
             a, v = job['a'], job['b']
             raw_av = a.tobytes() + v.tobytes()
-            golden = (a.astype(np.int64) @ v.astype(np.int64)).astype(np.int32) if self.full else None
+            golden = golden_c(a, v) if self.full else None
             require(_qualified_adapter is not None, 'Chưa xác minh bản tám MAC')
             checked = _qualified_adapter.hardware().validate_response(
                 header + body, raw_av, golden, item['id'], self.policy,
@@ -340,8 +366,8 @@ class ManualCampaign:
                 if spec.validation == 'full':
                     key = spec.prune_percent
                     if key not in references:
-                        emit(dict(stage='reference', message=f'Tạo tham chiếu INT8 V{key} trên CPU, ngoài thời gian đo; không dùng làm kết quả FPGA.'))
-                        references[key] = s.references(model, tokenizer, [dict(key=f'V{key}', text=text, level=key)])[0]
+                        emit(dict(stage='reference', message=f'Tạo tham chiếu C bằng INT32 với A/V INT8 V{key} trên CPU, ngoài thời gian đo.'))
+                        references[key] = cpu_sentence_reference(model, tokenizer, text, prune_percent=key)
                     ref = references[key]
                 profiler = suite.profiles.ProfileProfiler(spec.prune_percent)
                 def progress(event):
@@ -369,6 +395,7 @@ class ManualCampaign:
                     actual_device_responses_validated=True, actual_FPGA_C_injected=True,
                     physical_FPGA_executed=True, software_C_used=False, golden_checked=ref is not None,
                     C_mismatches=0 if ref is not None else None, logits_bit_exact=logits_checked,
+                    golden_matmul_dtype='INT32' if ref is not None else None,
                     validation_level='FULL_GOLDEN_AND_EVIDENCE' if ref is not None else 'PROTOCOL_AND_METADATA_NO_GOLDEN',
                     wall_seconds=result['seconds'], stats=result['stats'], exclusive_profile=result['profile'],
                     FPGA_counters=totals, FPGA_milliseconds={key: value / 50000 for key, value in totals.items() if key.endswith('_cycles')},
@@ -390,6 +417,7 @@ class ManualCampaign:
                     save(folder / 'reference_identity.json', dict(AV_sha256=hashlib.sha256(ref['AV']).hexdigest(),
                         C_sha256=hashlib.sha256(ref['C'].astype('<i4').tobytes()).hexdigest(),
                         logits_float32_hex=ref['logits'].astype('<f4').tobytes().hex(), CPU_reference_only=True,
+                        golden_matmul_dtype='INT32',
                         physical_FPGA_executed=False, software_C_used_for_physical_forward=False))
                 rows.append(row)
                 suite.save_results(out, rows, 'RUNNING', planned=len(plan), extra=common)
